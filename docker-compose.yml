@@ -53,8 +53,7 @@ x-survival-3-modrinth-projects: &survival-3-modrinth-projects "paper:luckperms,\
   paper:tab-bridge,\
   paper:viewdistancetweaks,\
   paper:skinsrestorer,\
-  paper:axiom-paper-plugin,\
-  paper:viabackwards"
+  paper:axiom-paper-plugin"
 
 x-spiget-resources: &spiget-resources "34315,\
   19254,\
@@ -97,7 +96,8 @@ services:
       VERSION: "26.3"
       MEMORY: "1G"
       MINECRAFT_VERSION: "26.3"
-      MODRINTH_PROJECTS: "velocity:luckperms,velocity:simple-voice-chat:alpha,velocity:tab-was-taken,velocity:skinsrestorer"
+      MODRINTH_PROJECTS: "velocity:luckperms,velocity:simple-voice-chat:alpha,velocity:tab-was-taken,velocity:skinsrestorer,velocity:viabackwards"
+      SPIGET_RESOURCES: 19254,
       <<: [*luckperms-env]
       REPLACE_ENV_VARIABLES: "TRUE"
       REPLACE_ENV_IN_FILES: "plugins/luckperms/config.yml"
