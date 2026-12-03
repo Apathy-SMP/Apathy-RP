@@ -76,7 +76,7 @@ jobs:
           script: |
             set -e
 
-            cd /home/ubuntu/Apathy-RP
+            cd "$HOME/Apathy-RP"
 
             git fetch origin main
             git reset --hard origin/main
