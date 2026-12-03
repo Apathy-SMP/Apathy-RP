@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.3](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.8.2...v1.8.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* allow for older client to join ([6c206b5](https://github.com/MohamedAbidMiah/Apathy-RP/commit/6c206b55021798cc1de36434966a23ca072952ff))
+
 ## [1.8.2](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.8.1...v1.8.2) (2026-12-03)
 
 
