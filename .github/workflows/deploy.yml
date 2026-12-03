@@ -90,5 +90,4 @@ jobs:
             rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/survival/ data/survival-2/plugins/
             rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/survival/ data/survival-3/plugins/
 
-            docker compose down
-            docker compose up -d
+            docker compose up -d --pull always
