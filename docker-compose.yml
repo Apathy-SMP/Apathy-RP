@@ -95,7 +95,7 @@ services:
       TYPE: "VELOCITY"
       EULA: "TRUE"
       VERSION: "26.3"
-      MEMORY: "2G"
+      MEMORY: "1G"
       MINECRAFT_VERSION: "26.3"
       MODRINTH_PROJECTS: "velocity:luckperms,velocity:simple-voice-chat:alpha,velocity:tab-was-taken,velocity:skinsrestorer"
       <<: [*luckperms-env]
@@ -117,7 +117,7 @@ services:
       EULA: "TRUE"
       TYPE: "PURPUR"
       VERSION: "1.21.11"
-      MEMORY: "4G"
+      MEMORY: "2G"
       USE_AIKAR_FLAGS: "TRUE"
       ONLINE_MODE: "FALSE"
       MODRINTH_PROJECTS: *modrinth-projects
@@ -143,7 +143,7 @@ services:
       EULA: "TRUE"
       TYPE: "PURPUR"
       VERSION: "1.21.11"
-      MEMORY: "4G"
+      MEMORY: "2G"
       USE_AIKAR_FLAGS: "TRUE"
       ONLINE_MODE: "FALSE"
       MODRINTH_PROJECTS: *modrinth-projects
@@ -166,7 +166,7 @@ services:
       EULA: "TRUE"
       TYPE: "PURPUR"
       VERSION: "26.3"
-      MEMORY: "4G"
+      MEMORY: "2G"
       USE_AIKAR_FLAGS: "TRUE"
       ONLINE_MODE: "FALSE"
       MODRINTH_PROJECTS: *survival-3-modrinth-projects
