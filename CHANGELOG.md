@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.8.0...v1.8.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* add config to survival 3 ([321fef5](https://github.com/MohamedAbidMiah/Apathy-RP/commit/321fef5948ea0058c46175ab8dbe8054f5b8a3cf))
+
 ## [1.8.0](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.7.0...v1.8.0) (2026-12-03)
 
 
