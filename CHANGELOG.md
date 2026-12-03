@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.7.0...v1.8.0) (2026-12-03)
+
+
+### Features
+
+* lower memory ([ae5586d](https://github.com/MohamedAbidMiah/Apathy-RP/commit/ae5586d6f53a38b8a4ff81a19d2802382b42d745))
+
 ## [1.7.0](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.6.1...v1.7.0) (2026-11-24)
 
 
