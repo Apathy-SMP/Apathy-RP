@@ -82,12 +82,13 @@ jobs:
             git reset --hard origin/main
 
 
+            umask 002
             mkdir -p data/survival/plugins data/survival-2/plugins data/survival-3/plugins data/proxy/plugins
-            rsync -rlv --no-perms --no-owner --no-group --omit-dir-times configs/proxy/ data/proxy/plugins/
-            rsync -rlv --no-perms --no-owner --no-group --omit-dir-times configs/proxy-config/ data/proxy/
-            rsync -rlv --no-perms --no-owner --no-group --omit-dir-times configs/survival/ data/survival/plugins/
-            rsync -rlv --no-perms --no-owner --no-group --omit-dir-times configs/survival/ data/survival-2/plugins/
-            rsync -rlv --no-perms --no-owner --no-group --omit-dir-times configs/survival/ data/survival-3/plugins/
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/proxy/ data/proxy/plugins/
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/proxy-config/ data/proxy/
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/survival/ data/survival/plugins/
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/survival/ data/survival-2/plugins/
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/survival/ data/survival-3/plugins/
 
             docker compose down
             docker compose up -d
