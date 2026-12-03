@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.4](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.8.3...v1.8.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* fix deploy perm issue ([9ac1051](https://github.com/MohamedAbidMiah/Apathy-RP/commit/9ac105134dc56d9da664981ccccce5594f11311a))
+
 ## [1.8.3](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.8.2...v1.8.3) (2026-12-03)
 
 
