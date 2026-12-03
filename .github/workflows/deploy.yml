@@ -82,12 +82,12 @@ jobs:
             git reset --hard origin/main
 
 
-            mkdir -p data/survival/plugins data/survival-2/plugins data/proxy/plugins
-            rsync -av configs/proxy/ data/proxy/plugins/
-            rsync -av configs/proxy-config/ data/proxy/
-            rsync -av configs/survival/ data/survival/plugins/
-            rsync -av configs/survival/ data/survival-2/plugins/
-            rsync -av configs/survival/ data/survival-3/plugins/
+            mkdir -p data/survival/plugins data/survival-2/plugins data/survival-3/plugins data/proxy/plugins
+            rsync -rltv --no-perms --no-owner --no-group configs/proxy/ data/proxy/plugins/
+            rsync -rltv --no-perms --no-owner --no-group configs/proxy-config/ data/proxy/
+            rsync -rltv --no-perms --no-owner --no-group configs/survival/ data/survival/plugins/
+            rsync -rltv --no-perms --no-owner --no-group configs/survival/ data/survival-2/plugins/
+            rsync -rltv --no-perms --no-owner --no-group configs/survival/ data/survival-3/plugins/
 
 
             docker compose down

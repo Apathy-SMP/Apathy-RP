@@ -3,18 +3,16 @@ enable-update-messages: true
 
 # To use hex colors: &#hex
 # PvP Messages: sends a message to the killer and victim when a player is killed by another player.
-# Placeholders for pvp messages: %victim-nick%, %victim-nick%, %killer-nick%, %killer-nick%, %killer-x%, %killer-y%, %killer-z%, %victim-x%, %victim-y%, %victim-z%
 enable-pvp-messages: true
-killer-message: '&e[&cDeathMessages&e] &eYou killed &c%victim-nick%'
-victim-message: '&e[&cDeathMessages&e] &eYou were killed by &c%killer-nick%'
+killer-message: "&e[&cDeathMessages&e] &eYou killed &c%victim-nick%"
+victim-message: "&e[&cDeathMessages&e] &eYou were killed by &c%killer-nick%"
 
 # Lightning: lightning strike effect at the location of the death.
 enable-lightning: true
 
-# Drop head percentage: chance to drop head, should be a number between 0 and 1: (0 = 0%, 0.5 = 50%, 1 = 100%)
-# Head name: name of the head whenever dropped from a player.
+# Drop head percentage: chance to drop head (0 = 0%, 0.5 = 50%, 1 = 100%)
 drop-head-percentage: 0.5
-head-name: '&c%victim-nick%''s Head'
+head-name: "&c%victim-nick%'s Head"
 
 # Message cooldown: cooldown in seconds between death messages for a specific player. 0 to disable.
 message-cooldown: 0
@@ -28,337 +26,239 @@ enable-original-on-hover: false
 # Item on Hover: show the item used to kill the player when hovering over the item name.
 enable-item-on-hover: true
 
-# You can add, edit, or remove any of the messages below.
-# Placeholders for melee messages: %kill-weapon%, %victim-nick%, %victim-nick%, %killer-nick%, %killer-nick%, %killer-x%, %killer-y%, %killer-z%, %victim-x%, %victim-y%, %victim-z%
+# Every death message below is the same one.
 global-pvp-death-messages:
-- '&c%victim-nick% &ehas been killed by &c%killer-nick%'
-- '&c%victim-nick% &ewas defeated by &c%killer-nick% &eusing &7[&b%kill-weapon%&7]'
-- '&c%victim-nick% &ewas bested by &c%killer-nick%'
-- '&c%victim-nick% &ewas outmatched by &c%killer-nick% &eusing &7[&b%kill-weapon%&7]'
-- '&c%killer-nick% &eovercame &c%victim-nick% &eusing &7[&b%kill-weapon%&7]'
-- '&c%victim-nick% &ewas taken out by &c%killer-nick%&e'
-- '&c%killer-nick% &eoutplayed &c%victim-nick%'
-- '&c%victim-nick% &ewas outplayed by &c%killer-nick% &eusing &7[&b%kill-weapon%&7]'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
-# Placeholders for melee messages: %victim-nick%, %victim-nick%, %killer-nick%, %killer-nick%, %killer-x%, %killer-y%, %killer-z%, %victim-x%, %victim-y%, %victim-z%
 melee-death-messages:
-- '&c%victim-nick% &ewas tagged by &c%killer-nick%'
-- '&c%victim-nick% &ewas knocked out by &c%killer-nick%'
-- '&c%victim-nick% &ewas outplayed by &c%killer-nick%'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
-# Messages for entities with custom names: will override their mob group message and display these instead, if enabled.
-# Placeholders: %victim-nick%, %victim-nick%, %entity-name%, %victim-x%, %victim-y%, %victim-z%
 enable-custom-name-entity-messages: false
 custom-name-entity-messages:
-- '&c%victim-nick% &egot rocked by %entity-name%'
-- '&c%victim-nick% &ewas put to sleep by %entity-name%'
-- '&c%entity-name% &ewas too much for &c%victim-nick%'
-- '&c%victim-nick% &ewishes they didn''t fight %entity-name%'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
-# Placeholders for ALL below messages: %victim-nick%, %victim-nick%, %entity-name%, %victim-x%, %victim-y%, %victim-z%
 fall-damage-messages:
-- '&c%victim-nick% &emade themself a pancake on the ground'
-- '&c%victim-nick% &efell from a high spot'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 drowning-messages:
-- '&c%victim-nick% &efound out the hard way they don''t have gills'
-- '&c%victim-nick% &ethought they could make it to oxygen in time'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 suffocation-messages:
-- '&c%victim-nick% &ecouldn''t catch their breath while in a block'
-- '&c%victim-nick% &ecouldn''t breathe while inside of a block'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 cramming-messages:
-- '&c%victim-nick% &egot crushed and couldn''t breathe'
-- '&ePoor &c%victim-nick%&e, they thought they could live in a 1x1 space'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 thorns-messages:
-- '&c%victim-nick% &egot karma''d by &c%killer-nick%''s &ethorns'
-- '&c%victim-nick% &egot the tables turned on them by &c%killer-nick%''s &ethorns'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 lava-messages:
-- '&c%victim-nick% &eburned up in a pit of lava'
-- '&c%victim-nick% &efell into a lava pool... say goodbye to his items'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 magma-block-messages:
-- '&c%victim-nick% &ewas removed by a hot &6&lmagma block... &ejust crouch?'
-- '&c%victim-nick%''s &efeet were made into bacon by a &6magma block'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 elytra-messages:
-- '&c%victim-nick% &eflew into a wall and died...?'
-- '&c%victim-nick% &egot slammed into a wall by his elytra'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 wither-messages:
-- '&c%victim-nick% &egot the wither disease'
-- '&c%victim-nick% &ewithered away to the 4th dimension'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 suicide-messages:
-- '&c%victim-nick% &edidn''t make it'
-- '&c%victim-nick% &ehad an unfortunate accident'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 fire-messages:
-- '&c%victim-nick% &estood in the fireplace'
-- '&c%victim-nick% &eplayed with fire'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 fire-tick-messages:
-- '&c%victim-nick% &eforgot to stop, drop, and roll'
-- '&c%victim-nick% &ekept cooking for a little too long'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 starvation-messages:
-- '&c%victim-nick% &eforgot to eat'
-- '&c%victim-nick%''s &emom said we have food at home'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 cactus-messages:
-- '&c%victim-nick% &ewas pricked to death'
-- '&c%victim-nick% &etried acupuncture, but died'
-- '&c%victim-nick% &efound out the cactus was not for hugging'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 potion-messages:
-- '&c%victim-nick% &edied of black magic'
-- '&c%victim-nick% &econsumed the wrong potion'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 void-messages:
-- '&c%victim-nick% &ethought it would be fun to take a trip in the void'
-- '&c%victim-nick% &efound out the void has no bottom'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 lightning-messages:
-- '&c%victim-nick% &ewas smitten by the gods'
-- '&c%victim-nick% &ewas struck down by the gods'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 falling-block-messages:
-- '&c%victim-nick% &ewas crushed by a falling block'
-- '&c%victim-nick% &epicked the wrong spot to stand under'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 freeze-messages:
-- '&c%victim-nick% &efroze to death. &b&lBrrrrr!'
-- '&c%victim-nick% &eforgot his winter jacket'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 firework-messages:
-- '&c%victim-nick% &elit the fuse on a firework too soon'
-- '&c%victim-nick% &ewent out with a bang'
-- '&c%victim-nick% &elaunched a little too high'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 slime-messages:
-- '&c%victim-nick% &ewas crushed by a &a&lGIANT SLIME'
-- '&c%victim-nick% &ewas slimed to death while collecting slime balls'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 zombie-messages:
-- '&c%victim-nick% &ewas eaten alive by a &a&lZombie'
-- '&c%victim-nick% &ethought a &a&lZombie &ewas friendly'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 pigman-messages:
-- '&c%victim-nick% &eangered the &d&lPigmen &eand got eaten'
-- '&c%victim-nick% &eforgot Pigmen travel in packs'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 skeleton-messages:
-- '&c%victim-nick% &egot sniped by a bony &f&lSkeleton'
-- '&c%victim-nick% &egot shot by a &f&lskeleton'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 magmacube-messages:
-- '&c%victim-nick% &egot crushed by a &c&lGIANT MAGMA CUBE'
-- '&c%victim-nick% &ebounced into trouble with a &c&lMagma Cube'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 husk-messages:
-- '&c%victim-nick% &ewas taken down by a Husk'
-- '&c%victim-nick% &elost a fight to a very dry Zombie'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 spider-messages:
-- '&c%victim-nick% &etried his luck against his worst fear... &c&lA SPIDER!'
-- '&c%victim-nick% &epanicked when the Spider got a little too close'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 cavespider-messages:
-- '&c%victim-nick% &egot bitten to death by a &c&lCave Spider'
-- '&c%victim-nick% &efound out cave spiders play dirty'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 witherskeleton-messages:
-- '&c%victim-nick% &ewas taken down by a &f&lWither Skeleton &ewith a stone sword'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 witherboss-messages:
-- '&c%victim-nick% &ewas blasted away by the Wither'
-- '&c%victim-nick% &egot a Wither skull to the face'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 dragon-messages:
-- '&c%victim-nick% &ewas sent flying by the &d&lEnder Dragon'
-- '&c%victim-nick% &ewas blasted away by the &d&lEnder Dragon'
-- '&cc%victim-nick% &efound a respawn screen, not the end portal'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 dragon-breath-messages:
-- '&c%victim-nick% &etook a bath in the &d&lEnder Dragon''s &ebreath'
-- '&c%victim-nick% &etook a deep breath of the &d&lEnder Dragon''s &e(nasty)'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 elderguardian-messages:
-- '&c%victim-nick% &etried to clear a ocean monument but the &7&lElder Guardian &esaid no'
-- '&c%victim-nick% &egot sent back by an &7&lElder Guardian'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 tnt-messages:
-- '&c%victim-nick% &ewas launched by &c&lTNT'
-- '&c%victim-nick% &egot blown up by &c&lTNT'
-- '&e&lBOOM! &c%victim-nick% &efound out about explosives the hard way'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 end-crystal-messages:
-- '&c%victim-nick% &egot pieced by an &d&lEnd Crystal'
-- '&c%victim-nick% &egot blown up by an &d&lEnd Crystal'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 creeper-messages:
-- '&c%victim-nick% &egot blown up by a &a&lCreeper Ahhhh Man'
-- '&c%victim-nick% &eshould have noticed the hissing behind them'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 ghast-messages:
-- '&c%victim-nick% &egot fireballed by a &f&lGhast'
-- '&c%victim-nick% &ehad a bad time in the Nether skies'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 enderman-messages:
-- '&c%victim-nick% &elooked an &d&lEnderman &ein the eyes'
-- '&c%victim-nick% &efound out eye contact was a mistake'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 silverfish-messages:
-- '&c%victim-nick% &ewas swarmed by a &7&lSilverfish'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 witch-messages:
-- '&c%victim-nick% &edied to a &d&lWitch named Scarlett'
-- '&c%victim-nick% &eshould have skipped the Witch''s mystery brew'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 shulker-messages:
-- '&c%victim-nick% &edied trying to get some &d&lshulker &eshells'
-- '&c%victim-nick% &egot shot by a &d&lShulker'
-- '&eLeviooosa! &c%victim-nick% &egot launched by a &d&lShulker'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 guardian-messages:
-- '&c%victim-nick% &egot killed by a &7&lGuardian... &esomehow?'
-- '&c%victim-nick% &etook a laser to the face from a &7&lGuardian'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 golem-messages:
-- '&c%victim-nick% &emade an &7&lIron Golem &emad'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 zombievillager-messages:
-- '&c%victim-nick% &ewas overwhelmed by a &a&lZombie Villager'
-- '&c%victim-nick% &efound out the villager wasn''t here to trade'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 endermite-messages:
-- '&c%victim-nick% &ewas taken down by the &d&lEnderman''s &ehater'
-- '&c%victim-nick% &egot swarmed by a tiny purple problem'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 phantom-messages:
-- '&c%victim-nick% &ewas carried away by a &3&lPhantom'
-- '&c%victim-nick% &estayed up too long and paid for it'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 drowned-messages:
-- '&c%victim-nick% &ewent for a late night swim and got eaten by a &b&lDrowned Zombie'
-- '&c%victim-nick% &efound out the water was not safe tonight'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 pillager-messages:
-- '&c%victim-nick% &egot shot by a &7&lPillager'
-- '&c%victim-nick% &estumbled into the Pillager''s line of sight'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 ravager-messages:
-- '&c%victim-nick% &egot rammed by a &7&lRavager'
-- '&c%victim-nick% &ecould not outmuscle a &7&lRavager'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 illusioner-messages:
-- '&c%victim-nick% &ewas sent to the illusion world by an Illusioner'
-- '&c%victim-nick% &ewas tricked by an &7&lIllusioner'
-- '&c%victim-nick% &ewas killed by an &7&lIllusioner'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 bee-messages:
-- '&c%victim-nick% &ewas stung by a &lBEE'
-- '&c%victim-nick% &emessed with the wrong hive'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 wolf-messages:
-- '&c%victim-nick% &ewas ripped apart by a &f&lWolf'
-- '&c%victim-nick% &eprovoked a &f&lWolf'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 llama-messages:
-- '&c%victim-nick% &ewas spit to death by a Llama'
-- '&c%victim-nick% &ecould not handle being spat on by a Llama'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 blaze-messages:
-- '&c%victim-nick% &ewas scorched by a &6&lBlaze'
-- '&c%victim-nick% &ewas singed by a &6&lBlaze'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 stray-messages:
-- '&c%victim-nick% &ewas picked off by a Stray'
-- '&c%victim-nick% &ecaught a freezing arrow from a Stray'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 vex-messages:
-- '&c%victim-nick% &ewas taken down by a &f&lVex'
-- '&c%victim-nick% &egot vexed by a &f&lVex'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 vindicator-messages:
-- '&c%victim-nick% &ewas hunted down by a &f&lVindicator'
-- '&c%victim-nick% &efound Johnny... a &f&lVindicator?'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 evoker-messages:
-- '&c%victim-nick% &ewas summoned to the dead by an &f&lEvoker'
-- '&c%victim-nick% &etried the wrath of an &f&lEvoker'
-- '&c%victim-nick% &ewas evoked by an &f&lEvoker'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 pufferfish-messages:
-- '&c%victim-nick% &edied to a Pufferfish...'
-- '&c%victim-nick% &eshould not have bothered the angry balloon fish'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 polar-bear-messages:
-- '&c%victim-nick% &eupset a nice Polar Bear... &ewhich means they hit it!'
-- '&c%victim-nick% &egot turned to snow by a &f&lPolar Bear'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 dolphin-messages:
-- '&c%victim-nick% &eprovoked a Dolphin... and lost?'
-- '&c%victim-nick% &ehit a Dolphin and they retaliated'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 panda-messages:
-- '&c%victim-nick% &ewas no match for a Panda'
-- '&c%victim-nick% &etried stealing a Pandas bamboo'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 piglin-messages:
-- '&c%victim-nick% &emet his maker against the new Piglins'
-- '&c%victim-nick% &emade the Piglins mad. I mean, we warned you, don''t steal from them...'
-- '&c%victim-nick% &emisses Zombie Pigmen, so they took their anger out on a Piglin... and lost'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 hoglin-messages:
-- '&c%victim-nick% &ewas charged by a Hoglin, kind of rude?'
-- '&c%victim-nick% &edidn''t read the patch notes about Hoglins'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 zoglin-messages:
-- '&c%victim-nick% &eate a Zoglins horn for dinner'
-- '&c%victim-nick% &ewas rammed by a Zoglin'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 goat-messages:
-- '&c%victim-nick% &ewas headbutted by a Goat'
-- '&c%victim-nick% &ewas impaled by a Goat horn'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 zombified-piglin-messages:
-- '&c%victim-nick% &etook a Piglin to the overworld and was taken down by their new, not so friendly pet'
-- '&c%victim-nick% &edied to a Piglin... I mean, Pigman... I mean, Zombified Piglin'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 fox-messages:
-- '&c%victim-nick% &efoxed around and found out'
-- '&c%victim-nick% &ewas outsmarted by a Fox'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 warden-messages:
-- '&c%victim-nick% &ewas killed by a Warden... I mean, what did you expect?'
-- '&eA Warden protected the Deep Dark from &c%victim-nick%'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 warden-sonic-boom-messages:
-- '&c%victim-nick% &ewas sonic boomed by a Warden'
-- '&c%victim-nick% &ehad their ears rung by a Warden''s sonic boom'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
-# This is for any messages that haven't been added, so if you die to a cause which doesn't have any messages,
-# one of these messages will display instead. (Please report any missing messages in my spigot discussion)
+# Used for any cause that doesn't have its own list.
 unknown-messages:
-- '&c%victim-nick% &edied to unknown causes'
-- '&c%victim-nick% &edied'
-- '&c%victim-nick% &ewas killed'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 fireball-messages:
-- '&c%victim-nick% &ewas fireballed until they burnt to death'
-- '&c%victim-nick% &ecouldn''t dodge the incoming fireball'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 arrow-messages:
-- '&c%victim-nick% &elooked like a porcupine after getting shot to death'
-- '&c%victim-nick% &efound the pointy end of an arrow'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 breeze-messages:
-- '&c%victim-nick% &egot launched around by a Breeze'
-- '&c%victim-nick% &ecould not keep up with the Breeze'
+  - "&f%victim% has died and has lost their ability to play minecraft\n&e%victim% left the game"
 
 # Only here to help me debug my plugin, not suggested you enable.
 developer-mode: false
