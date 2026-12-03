@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.2](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.8.1...v1.8.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* fix death message config and deploy ([01fab75](https://github.com/MohamedAbidMiah/Apathy-RP/commit/01fab75421ea5f966e1777190614d0cfd1113089))
+
 ## [1.8.1](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.8.0...v1.8.1) (2026-12-03)
 
 
