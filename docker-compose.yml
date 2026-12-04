@@ -18,7 +18,7 @@ x-coreprotect-env: &coreprotect-env
   CFG_DATABASE_LOCK: "false"
 
 x-forwarding-secret-env: &forwarding-secret-env
-  VELOCITY_FORWARDING_SECRET: "${VELOCITY_FORWARDING_SECRET}"
+  CFG_VELOCITY_FORWARDING_SECRET: "${VELOCITY_FORWARDING_SECRET}"
 
 x-plugins:
   &plugins "https://github.com/EssentialsX/Essentials/releases/download/2.22.0/EssentialsX-2.22.0.jar,\
@@ -129,7 +129,7 @@ services:
       <<: [*luckperms-env, *coreprotect-env, *forwarding-secret-env]
       CFG_MYSQL_PREFIX: "co_survival_"
       REPLACE_ENV_VARIABLES: "TRUE"
-      REPLACE_ENV_IN_FILES: "plugins/LuckPerms/config.yml,plugins/CoreProtect/config.yml"
+      REPLACE_ENV_IN_FILES: "plugins/LuckPerms/config.yml,plugins/CoreProtect/config.yml,config/paper-global.yml"
     volumes:
       - ./data/survival:/data
     networks:
@@ -155,7 +155,7 @@ services:
       <<: [*luckperms-env, *coreprotect-env, *forwarding-secret-env]
       CFG_MYSQL_PREFIX: "co_survival2_"
       REPLACE_ENV_VARIABLES: "TRUE"
-      REPLACE_ENV_IN_FILES: "plugins/LuckPerms/config.yml,plugins/CoreProtect/config.yml"
+      REPLACE_ENV_IN_FILES: "plugins/LuckPerms/config.yml,plugins/CoreProtect/config.yml,config/paper-global.yml"
     volumes:
       - ./data/survival-2:/data
     networks:
@@ -178,7 +178,7 @@ services:
       <<: [*luckperms-env, *coreprotect-env, *forwarding-secret-env]
       CFG_MYSQL_PREFIX: "co_survival3_"
       REPLACE_ENV_VARIABLES: "TRUE"
-      REPLACE_ENV_IN_FILES: "plugins/LuckPerms/config.yml,plugins/CoreProtect/config.yml"
+      REPLACE_ENV_IN_FILES: "plugins/LuckPerms/config.yml,plugins/CoreProtect/config.yml,config/paper-global.yml"
     volumes:
       - ./data/survival-3:/data
     networks:

@@ -117,7 +117,7 @@ proxies:
   velocity:
     enabled: true
     online-mode: true
-    secret: "${VELOCITY_FORWARDING_SECRET}"
+    secret: "${CFG_VELOCITY_FORWARDING_SECRET}"
 scoreboards:
   save-empty-scoreboard-teams: true
   track-plugin-scoreboards: false
