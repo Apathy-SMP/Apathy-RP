@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.2](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.9.1...v1.9.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* **temp:** longer wait for test ([ffa6731](https://github.com/MohamedAbidMiah/Apathy-RP/commit/ffa67318dfbbbfe2330306d061faa3b5580d3f75))
+
 ## [1.9.1](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.9.0...v1.9.1) (2026-12-04)
 
 
