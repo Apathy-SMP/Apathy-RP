@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.8.4...v1.9.0) (2026-12-04)
+
+
+### Features
+
+* allow for equipment exploits ([a7f7769](https://github.com/MohamedAbidMiah/Apathy-RP/commit/a7f7769fc64d38f532b1acdcf59b5683708b5855))
+
 ## [1.8.4](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.8.3...v1.8.4) (2026-12-03)
 
 
