@@ -17,6 +17,9 @@ x-coreprotect-env: &coreprotect-env
   CFG_MYSQL_PASSWORD: "${MYSQL_PASSWORD}"
   CFG_DATABASE_LOCK: "false"
 
+x-forwarding-secret-env: &forwarding-secret-env
+  VELOCITY_FORWARDING_SECRET: "${VELOCITY_FORWARDING_SECRET}"
+
 x-plugins:
   &plugins "https://github.com/EssentialsX/Essentials/releases/download/2.22.0/EssentialsX-2.22.0.jar,\
   https://github.com/EssentialsX/Essentials/releases/download/2.22.0/EssentialsXChat-2.22.0.jar,\
@@ -123,7 +126,7 @@ services:
       MODRINTH_PROJECTS: *modrinth-projects
       PLUGINS: *plugins
       SPIGET_RESOURCES: *spiget-resources
-      <<: [*luckperms-env, *coreprotect-env]
+      <<: [*luckperms-env, *coreprotect-env, *forwarding-secret-env]
       CFG_MYSQL_PREFIX: "co_survival_"
       REPLACE_ENV_VARIABLES: "TRUE"
       REPLACE_ENV_IN_FILES: "plugins/LuckPerms/config.yml,plugins/CoreProtect/config.yml"
@@ -149,7 +152,7 @@ services:
       MODRINTH_PROJECTS: *modrinth-projects
       PLUGINS: *plugins
       SPIGET_RESOURCES: *spiget-resources
-      <<: [*luckperms-env, *coreprotect-env]
+      <<: [*luckperms-env, *coreprotect-env, *forwarding-secret-env]
       CFG_MYSQL_PREFIX: "co_survival2_"
       REPLACE_ENV_VARIABLES: "TRUE"
       REPLACE_ENV_IN_FILES: "plugins/LuckPerms/config.yml,plugins/CoreProtect/config.yml"
@@ -172,7 +175,7 @@ services:
       MODRINTH_PROJECTS: *survival-3-modrinth-projects
       PLUGINS: *survival-3-plugins
       SPIGET_RESOURCES: *spiget-resources
-      <<: [*luckperms-env, *coreprotect-env]
+      <<: [*luckperms-env, *coreprotect-env, *forwarding-secret-env]
       CFG_MYSQL_PREFIX: "co_survival3_"
       REPLACE_ENV_VARIABLES: "TRUE"
       REPLACE_ENV_IN_FILES: "plugins/LuckPerms/config.yml,plugins/CoreProtect/config.yml"
