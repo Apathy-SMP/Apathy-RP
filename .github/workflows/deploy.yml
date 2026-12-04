@@ -90,7 +90,10 @@ jobs:
               "configs/proxy-config/:data/proxy/" \
               "configs/survival/:data/survival/plugins/" \
               "configs/survival/:data/survival-2/plugins/" \
-              "configs/survival/:data/survival-3/plugins/"
+              "configs/survival/:data/survival-3/plugins/" \
+              "configs/survival-config/:data/survival/config/" \
+              "configs/survival-config/:data/survival-2/config/" \
+              "configs/survival-config/:data/survival-3/config/"
             do
               src="${pair%%:*}"
               dst="${pair##*:}"
