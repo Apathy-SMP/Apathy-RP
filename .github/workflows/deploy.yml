@@ -87,25 +87,14 @@ jobs:
             umask 002
             mkdir -p data/survival/plugins data/survival-2/plugins data/survival-3/plugins data/proxy/plugins
 
-            changes=""
-            for pair in \
-              "configs/proxy/:data/proxy/plugins/" \
-              "configs/proxy-config/:data/proxy/" \
-              "configs/survival/:data/survival/plugins/" \
-              "configs/survival/:data/survival-2/plugins/" \
-              "configs/survival/:data/survival-3/plugins/" \
-              "configs/survival-config/:data/survival/config/" \
-              "configs/survival-config/:data/survival-2/config/" \
-              "configs/survival-config/:data/survival-3/config/"
-            do
-              src="${pair%%:*}"
-              dst="${pair##*:}"
-              out=$(rsync -rlti --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 "$src" "$dst")
-              changes+="$out"$'\n'
-            done
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/proxy/ data/proxy/plugins/
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/proxy-config/ data/proxy/
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/survival/ data/survival/plugins/
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/survival/ data/survival-2/plugins/
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/survival/ data/survival-3/plugins/
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/survival-config/ data/survival/config/
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/survival-config/ data/survival-2/config/
+            rsync -rltv --no-perms --no-owner --no-group --omit-dir-times --chmod=D775,F664 configs/survival-config/ data/survival-3/config/
 
+            docker compose down
             docker compose up -d --pull always
-
-            if grep -qE '^(>|c)' <<< "$changes"; then
-              docker restart mc-proxy mc-survival mc-survival-2 mc-survival-3
-            fi
