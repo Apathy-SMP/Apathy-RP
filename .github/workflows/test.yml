@@ -28,6 +28,9 @@ jobs:
           echo "MYSQL_ROOT_PASSWORD=testpassword" >> .env
           echo "MYSQL_PASSWORD=testpassword" >> .env
           echo "VELOCITY_FORWARDING_SECRET=testsecret1" >> .env
+          echo "MYSQL_PASSWORD=testpassword" >> .env
+          echo "MC_ADMIN_USER=admin" >> .env
+          echo "MC_ADMIN_PASSWORD=testpassword" >> .env
 
           mkdir -p data/survival/plugins data/survival-2/plugins data/proxy/plugins
           rsync -av configs/survival/ data/survival/plugins/
