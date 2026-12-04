@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.9.4](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.9.3...v1.9.4) (2026-12-04)
+
+
+### Bug Fixes
+
+* deploy test ([3715e38](https://github.com/MohamedAbidMiah/Apathy-RP/commit/3715e389b8a152526f5a9309214b17db127b6307))
+* have config use secret ([580fd07](https://github.com/MohamedAbidMiah/Apathy-RP/commit/580fd07bc8e366193545948045d1d2a19344fe19))
+* move secret up for deploy test ([48774cd](https://github.com/MohamedAbidMiah/Apathy-RP/commit/48774cd67382d45a2a4327640c42fb86098a3eed))
+
 ## [1.9.3](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.9.2...v1.9.3) (2026-12-04)
 
 
