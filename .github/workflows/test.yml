@@ -17,12 +17,23 @@ jobs:
         with:
           repository: MohamedAbidMiah/mc-manager
           path: mc-manager
+          token: ${{ secrets.GH_TOKEN_FOR_PR }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
       - name: Prepare Config & Run Boot Test
         run: |
+          set -euo pipefail
+
+          if ! command -v rsync >/dev/null 2>&1; then
+            if command -v sudo >/dev/null 2>&1; then
+              sudo apt-get update -qq && sudo apt-get install -y -qq rsync
+            else
+              apt-get update -qq && apt-get install -y -qq rsync
+            fi
+          fi
+
           echo "MYSQL_DATABASE=test" >> .env
           echo "MYSQL_USER=test" >> .env
           echo "MYSQL_ROOT_PASSWORD=testpassword" >> .env
