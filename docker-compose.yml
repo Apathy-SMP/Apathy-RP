@@ -1,8 +1,5 @@
 name: mc-network
 
-x-forwarding-secret-env: &forwarding-secret-env
-  VELOCITY_FORWARDING_SECRET: "${VELOCITY_FORWARDING_SECRET}"
-
 x-luckperms-env: &luckperms-env
   REPLACE_ENV_VARIABLES: "TRUE"
   CFG_STORAGE_METHOD: "mariadb"
@@ -19,6 +16,9 @@ x-coreprotect-env: &coreprotect-env
   CFG_MYSQL_USER: "${MYSQL_USER}"
   CFG_MYSQL_PASSWORD: "${MYSQL_PASSWORD}"
   CFG_DATABASE_LOCK: "false"
+
+x-forwarding-secret-env: &forwarding-secret-env
+  VELOCITY_FORWARDING_SECRET: "${VELOCITY_FORWARDING_SECRET}"
 
 x-plugins:
   &plugins "https://github.com/EssentialsX/Essentials/releases/download/2.22.0/EssentialsX-2.22.0.jar,\
