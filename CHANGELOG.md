@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.9.0...v1.9.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* have test pass ([1f5edb4](https://github.com/MohamedAbidMiah/Apathy-RP/commit/1f5edb43ac874a799d8d40e7c425e053ce25e5ec))
+
 ## [1.9.0](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.8.4...v1.9.0) (2026-12-04)
 
 
