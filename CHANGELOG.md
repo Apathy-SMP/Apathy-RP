@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.9.3](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.9.2...v1.9.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* add 120 for startup ([930d5d8](https://github.com/MohamedAbidMiah/Apathy-RP/commit/930d5d8f76f749621c5b532ac6034c7c5046bf62))
+* fix deploy ([d179721](https://github.com/MohamedAbidMiah/Apathy-RP/commit/d1797218bc9aa9160e60a7d5aca85ed5da61b921))
+
 ## [1.9.2](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.9.1...v1.9.2) (2026-12-04)
 
 
