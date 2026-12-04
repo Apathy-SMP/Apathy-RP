@@ -40,8 +40,8 @@ jobs:
           docker compose config
 
           docker compose up -d
-          echo "Waiting 30 seconds for servers and database to boot..."
-          sleep 30
+          echo "Waiting 120 seconds for servers and database to boot..."
+          sleep 120
 
           docker compose ps
 
