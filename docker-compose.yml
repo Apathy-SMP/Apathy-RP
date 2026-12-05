@@ -22,6 +22,7 @@ x-plugins: &plugins |
   https://ci.citizensnpcs.co/job/Citizens2/4247/artifact/dist/target/Citizens-2.0.43-b4247.jar
   https://ci.citizensnpcs.co/job/Denizen_Developmental/7310/artifact/target/Denizen-1.3.4-b7310-DEV.jar
   https://ci.citizensnpcs.co/job/Sentinel/534/artifact/target/Sentinel-2.9.4-SNAPSHOT-b534.jar
+  https://github.com/MohamedAbidMiah/CoreProtect/releases/download/v25.0.0/CoreProtect-25.0.0.jar
 
 x-survival-3-plugins: &survival-3-plugins |
   https://github.com/MohamedAbidMiah/UnlimitedNametags/releases/download/2.0.1/UnlimitedNametags.jar
@@ -34,7 +35,6 @@ x-survival-3-plugins: &survival-3-plugins |
 
 x-modrinth-projects: &modrinth-projects |
   paper:luckperms
-  paper:coreprotect
   paper:simple-voice-chat
   paper:chunky
   paper:worldedit
@@ -45,6 +45,7 @@ x-modrinth-projects: &modrinth-projects |
   paper:axiom-paper-plugin
   paper:essentialsx
   paper:essentialsx-chat-module
+  paper:packetevents
 
 x-survival-3-modrinth-projects: &survival-3-modrinth-projects |
   paper:luckperms
@@ -56,11 +57,11 @@ x-survival-3-modrinth-projects: &survival-3-modrinth-projects |
   paper:viewdistancetweaks
   paper:skinsrestorer
   paper:axiom-paper-plugin
+  paper:packetevents
 
-# 34315: Vault | 69605: CustomDeathMessages | 80279: PacketEvents | 6245: PlaceholderAPI
+# 34315: Vault | 69605: CustomDeathMessages | 6245: PlaceholderAPI
 x-spiget-resources: &spiget-resources "34315,\
   69605,\
-  80279,\
   6245"
 
 services:
