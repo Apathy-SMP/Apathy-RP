@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.10.0](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.9.4...v1.10.0) (2026-12-05)
+
+
+### Features
+
+* add coreprotect to 26.3 ([#56](https://github.com/MohamedAbidMiah/Apathy-RP/issues/56)) ([6f11df8](https://github.com/MohamedAbidMiah/Apathy-RP/commit/6f11df812afa8ef2bfc3d81d73fecd2b196075d9))
+
+
+### Bug Fixes
+
+* put spiget resources in quotes instead of trailing ([9c6537d](https://github.com/MohamedAbidMiah/Apathy-RP/commit/9c6537df5cc767effa4f2b3815500725a6f53b56))
+
 ## [1.9.4](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.9.3...v1.9.4) (2026-12-04)
 
 
