@@ -36,19 +36,23 @@ jobs:
           TARGET: ${{ inputs.target_list }}
           ENTRY: ${{ inputs.plugin_entry }}
         run: |
-          case "$TARGET" in
+          # Sanitize TARGET (strip \r and surrounding whitespace)
+          CLEAN_TARGET=$(printf '%s' "$TARGET" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
+
+          case "$CLEAN_TARGET" in
             "x-plugins (JAR URLs for survival 1 and 2)") ANCHOR="x-plugins" ;;
             "x-survival-3-plugins (Survival 3 JAR URLs)") ANCHOR="x-survival-3-plugins" ;;
             "x-modrinth-projects (Modrinth Slugs for survival 1 and 2)") ANCHOR="x-modrinth-projects" ;;
             "x-survival-3-modrinth-projects (Survival 3 Modrinth Slugs)") ANCHOR="x-survival-3-modrinth-projects" ;;
             "x-spiget-resources (Spiget IDs for survival 1, 2 and 3)") ANCHOR="x-spiget-resources" ;;
             *)
-              echo "Unsupported target_list option: $TARGET" >&2
+              echo "Unsupported target_list option: '$CLEAN_TARGET'" >&2
               exit 1
               ;;
           esac
 
-          CLEAN_ENTRY=$(echo "$ENTRY" | xargs)
+          # Sanitize ENTRY without using xargs (prevents quote/backslash stripping)
+          CLEAN_ENTRY=$(printf '%s' "$ENTRY" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
           if [ -z "$CLEAN_ENTRY" ]; then
             echo "plugin_entry cannot be empty" >&2
             exit 1
@@ -74,16 +78,14 @@ jobs:
                   break
 
           if start_idx is None:
-              raise SystemExit(f"Literal block anchor '{anchor}: &{anchor} |' not found in {path}")
+              raise SystemExit(f"Literal block anchor '{anchor}: &... |' not found in {path}")
 
-          # Find the end of the indented literal block scalar
           end_idx = start_idx + 1
           block_lines = []
           while end_idx < len(lines):
               raw = lines[end_idx]
               stripped = raw.rstrip("\r\n")
               if stripped == "":
-                  # Stop before blank lines separating top-level blocks
                   break
               if not raw.startswith("  "):
                   break
