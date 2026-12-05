@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.1](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.10.0...v1.10.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* allow coreprotect and unlimitednametags to run on server due to packetevent not being read on spiget ([#58](https://github.com/MohamedAbidMiah/Apathy-RP/issues/58)) ([a9e8c9f](https://github.com/MohamedAbidMiah/Apathy-RP/commit/a9e8c9f59d69dca94cf4b24059e171abe71d57ac))
+
 ## [1.10.0](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.9.4...v1.10.0) (2026-12-05)
 
 
