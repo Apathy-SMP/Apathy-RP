@@ -4,9 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       target_list:
-        description: "Target Server Group / Anchor"
+        description: |
+          SELECT THE TARGET ANCHOR:
+          • Standard JAR URLs -> Core purpur-survival & purpur-survival-2
+          • Survival 3 JAR URLs -> purpur-survival-3 specific plugins
+          • Standard Modrinth Slugs -> Standard paper plugins (e.g. paper:luckperms)
+          • Survival 3 Modrinth Slugs -> Survival 3 paper plugins
+          • Spiget IDs -> SpigotMC numeric resource IDs (e.g. 19254)
         required: true
         type: choice
+        default: "x-modrinth-projects (Standard Modrinth Slugs)"
         options:
           - "x-plugins (Standard JAR URLs)"
           - "x-survival-3-plugins (Survival 3 JAR URLs)"
@@ -14,9 +21,17 @@ on:
           - "x-survival-3-modrinth-projects (Survival 3 Modrinth Slugs)"
           - "x-spiget-resources (Spiget IDs)"
       plugin_entry:
-        description: 'Plugin Entry (URL, Modrinth slug like "paper:essentials", or Spiget ID)'
+        description: |
+          ENTER PLUGIN DETAILS:
+          Examples based on target:
+          - Modrinth Slug: paper:luckperms OR paper:chunky
+          - Direct JAR URL: https://github.com/user/repo/releases/download/v1.0/plugin.jar
+          - Spiget ID: 19254
         required: true
         type: string
+
+permissions:
+  contents: write
 
 jobs:
   update-compose-anchor:
@@ -35,7 +50,6 @@ jobs:
           TARGET: ${{ inputs.target_list }}
           ENTRY: ${{ inputs.plugin_entry }}
         run: |
-          # Map selection to actual YAML anchor name
           case "$TARGET" in
             "x-plugins (Standard JAR URLs)") ANCHOR="x-plugins" ;;
             "x-survival-3-plugins (Survival 3 JAR URLs)") ANCHOR="x-survival-3-plugins" ;;
@@ -46,17 +60,14 @@ jobs:
 
           CLEAN_ENTRY=$(echo "$ENTRY" | xargs)
 
-          # Fetch current value from anchor
           CURRENT=$(yq -r ".[\"$ANCHOR\"] // \"\"" docker-compose.yml)
 
           if [ -z "$CURRENT" ]; then
             UPDATED="$CLEAN_ENTRY"
           else
-            # Append entry with comma delimiter
             UPDATED="${CURRENT},${CLEAN_ENTRY}"
           fi
 
-          # Safely rewrite anchor value without breaking YAML structure or references
           TARGET_ANCHOR="$ANCHOR" NEW_VAL="$UPDATED" yq -i '.[env(TARGET_ANCHOR)] = env(NEW_VAL) | .[env(TARGET_ANCHOR)] style="literal"' docker-compose.yml
 
       - name: Validate Docker Compose syntax
