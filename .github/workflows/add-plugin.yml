@@ -34,7 +34,7 @@ jobs:
       - name: Install yq
         uses: mikefarah/yq@master
         with:
-          cmd: yq -i '.key = "value"' docker-compose.yml
+          cmd: yq -i '.' docker-compose.yml
 
       - name: Update YAML Anchor in docker-compose.yml
         env:
