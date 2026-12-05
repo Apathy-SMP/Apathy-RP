@@ -63,7 +63,8 @@ To add a new plugin without manually editing `docker-compose.yml`:
 1. Go to the **Actions** tab in GitHub.
 2. Select **Add Plugin to Network** from the left sidebar.
 3. Click **Run workflow** (top right).
-4. Choose the target group and enter the plugin entry, then click **Run workflow**.
+4. Change workflow from to plugin-staging or another non main or release-please branch.
+5. Choose the target group and enter the plugin entry, then click **Run workflow**.
 
 ---
 
