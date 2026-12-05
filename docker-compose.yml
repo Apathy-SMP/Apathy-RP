@@ -30,6 +30,7 @@ x-survival-3-plugins: &survival-3-plugins |
   https://ci.citizensnpcs.co/job/Sentinel/534/artifact/target/Sentinel-2.9.4-SNAPSHOT-b534.jar
   https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsX-2.22.1-dev+28-f8724e2.jar
   https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsXChat-2.22.1-dev+28-f8724e2.jar
+  https://github.com/MohamedAbidMiah/CoreProtect/releases/download/v25.0.0/CoreProtect-25.0.0.jar
 
 x-modrinth-projects: &modrinth-projects |
   paper:luckperms
@@ -56,13 +57,11 @@ x-survival-3-modrinth-projects: &survival-3-modrinth-projects |
   paper:skinsrestorer
   paper:axiom-paper-plugin
 
-# 34315: Vault | 19254: ViaVersion | 69605: CustomDeathMessages | 80279: PacketEvents | 6245: PlaceholderAPI
-x-spiget-resources: &spiget-resources |
-  34315
-  19254
-  69605
-  80279
-  6245
+# 34315: Vault | 69605: CustomDeathMessages | 80279: PacketEvents | 6245: PlaceholderAPI
+x-spiget-resources: &spiget-resources "34315,\
+  69605,\
+  80279,\
+  6245"
 
 services:
   # ==========================================
