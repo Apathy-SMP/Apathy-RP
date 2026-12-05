@@ -66,7 +66,7 @@ To add a new plugin without manually editing `docker-compose.yml`:
 4. Change workflow from to plugin-staging or another (non main or release-please) branch.
 5. Choose the target group and enter the plugin entry, then click **Run workflow**.
 
-Make sure plugin version is either 1.21.11 for Survival 1 and 2 or 26.3 for Survival 3.
+Make sure the plugin supports `1.21.11` for **Survival 1 & 2** or `26.3` for **Survival 3** (or both `1.21.11` and `26.3` for **Survival 1, 2 & 3** if adding to `x-spiget-resources`).
 
 ---
 
