@@ -70,35 +70,102 @@ jobs:
           with open(path, "r", encoding="utf-8") as f:
               lines = f.readlines()
 
-          header_re = re.compile(rf"^{re.escape(anchor)}:\s*&\S+\s*\|-?\s*$")
+          literal_re = re.compile(rf"^{re.escape(anchor)}:\s*&\S+\s*\|-?\s*$")
+          quoted_start_re = re.compile(rf'^{re.escape(anchor)}:\s*&\S+\s*"([^"]*)(\\)?\s*$')
+
           start_idx = None
+          mode = None
+          first_val = ""
+          first_has_escape = False
+
           for i, line in enumerate(lines):
-              if header_re.match(line.rstrip("\r\n")):
+              s = line.rstrip("\r\n")
+              if literal_re.match(s):
                   start_idx = i
+                  mode = "literal"
+                  break
+              qm = quoted_start_re.match(s)
+              if qm:
+                  start_idx = i
+                  mode = "quoted"
+                  first_val = qm.group(1).strip()
+                  first_has_escape = bool(qm.group(2))
                   break
 
           if start_idx is None:
-              raise SystemExit(f"Literal block anchor '{anchor}: &... |' not found in {path}")
-
-          end_idx = start_idx + 1
-          block_lines = []
-          while end_idx < len(lines):
-              raw = lines[end_idx]
-              stripped = raw.rstrip("\r\n")
-              if stripped == "":
-                  break
-              if not raw.startswith("  "):
-                  break
-              block_lines.append(stripped.strip())
-              end_idx += 1
-
-          if entry in block_lines:
-              print(f"Entry '{entry}' is already present in {anchor}; skipping append.")
-              raise SystemExit(0)
+              raise SystemExit(f"Anchor '{anchor}' not found in {path}")
 
           newline = "\r\n" if lines[start_idx].endswith("\r\n") else "\n"
-          new_line = f"  {entry}{newline}"
-          lines.insert(end_idx, new_line)
+
+          if mode == "literal":
+              end_idx = start_idx + 1
+              block_lines = []
+              while end_idx < len(lines):
+                  raw = lines[end_idx]
+                  stripped = raw.rstrip("\r\n")
+                  if stripped == "" or not raw.startswith("  "):
+                      break
+                  block_lines.append(stripped.strip())
+                  end_idx += 1
+
+              if entry in block_lines:
+                  print(f"Entry '{entry}' is already present in {anchor}; skipping append.")
+                  raise SystemExit(0)
+
+              lines.insert(end_idx, f"  {entry}{newline}")
+
+          else:
+              # Quoted escaped-newline block, e.g.:
+              # x-spiget-resources: &spiget-resources "34315,\
+              #   69605,\
+              #   6245"
+              existing_items = []
+              if first_val:
+                  existing_items.extend([x.strip() for x in first_val.split(",") if x.strip()])
+
+              if not first_has_escape:
+                  # Single-line quoted string like "..."
+                  if entry in existing_items:
+                      print(f"Entry '{entry}' is already present in {anchor}; skipping append.")
+                      raise SystemExit(0)
+                  joined = ",".join(existing_items + [entry])
+                  lines[start_idx] = re.sub(r'"[^"]*"\s*$', f'"{joined}"', lines[start_idx].rstrip("\r\n")) + newline
+              else:
+                  idx = start_idx + 1
+                  last_quoted_idx = None
+                  while idx < len(lines):
+                      raw = lines[idx]
+                      stripped = raw.rstrip("\r\n")
+                      if stripped == "" or not raw.startswith("  "):
+                          break
+                      item_part = stripped.strip()
+                      if item_part.endswith("\\"):
+                          item_part = item_part[:-1].strip()
+                      if item_part.endswith('"'):
+                          item_part = item_part[:-1].strip()
+                      existing_items.extend([x.strip() for x in item_part.split(",") if x.strip()])
+                      last_quoted_idx = idx
+                      if stripped.endswith('"') and not stripped.endswith('\\"'):
+                          break
+                      idx += 1
+
+                  if entry in existing_items:
+                      print(f"Entry '{entry}' is already present in {anchor}; skipping append.")
+                      raise SystemExit(0)
+
+                  if last_quoted_idx is None:
+                      raise SystemExit(f"Unterminated quoted block for '{anchor}' in {path}")
+
+                  last_line = lines[last_quoted_idx].rstrip("\r\n")
+                  if not last_line.endswith('"'):
+                      raise SystemExit(f"Expected closing quote on line {last_quoted_idx + 1} for '{anchor}'")
+
+                  # Replace trailing " on previous last entry with ,\ and add new entry with closing "
+                  updated_last = last_line[:-1].rstrip()
+                  if not updated_last.endswith(","):
+                      updated_last += ","
+                  lines[last_quoted_idx] = f"{updated_last}\\{newline}"
+                  lines.insert(last_quoted_idx + 1, f'  {entry}"{newline}')
 
           with open(path, "w", encoding="utf-8") as f:
               f.writelines(lines)
