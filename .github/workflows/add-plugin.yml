@@ -31,11 +31,6 @@ jobs:
         with:
           ref: ${{ github.ref }}
 
-      - name: Install yq
-        uses: mikefarah/yq@master
-        with:
-          cmd: yq -i '.' docker-compose.yml
-
       - name: Update YAML Anchor in docker-compose.yml
         env:
           TARGET: ${{ inputs.target_list }}
@@ -59,17 +54,53 @@ jobs:
             exit 1
           fi
 
-          CURRENT=$(yq -r ".[\"$ANCHOR\"] // \"\"" docker-compose.yml)
+          export ANCHOR CLEAN_ENTRY
+          python3 - <<'EOF'
+          import os
+          import re
 
-          if [ -z "$CURRENT" ]; then
-            UPDATED="$CLEAN_ENTRY"
-          else
-            UPDATED="${CURRENT},${CLEAN_ENTRY}"
-          fi
+          anchor = os.environ["ANCHOR"]
+          entry = os.environ["CLEAN_ENTRY"]
+          path = "docker-compose.yml"
 
-          export TARGET_ANCHOR="$ANCHOR"
-          export NEW_VAL="$UPDATED"
-          yq -i '.[env(TARGET_ANCHOR)] = env(NEW_VAL) | .[env(TARGET_ANCHOR)] style="literal"' docker-compose.yml
+          with open(path, "r", encoding="utf-8") as f:
+              lines = f.readlines()
+
+          header_re = re.compile(rf"^{re.escape(anchor)}:\s*&{re.escape(anchor)}\s*\|\s*$")
+          start_idx = None
+          for i, line in enumerate(lines):
+              if header_re.match(line.rstrip("\r\n")):
+                  start_idx = i
+                  break
+
+          if start_idx is None:
+              raise SystemExit(f"Literal block anchor '{anchor}: &{anchor} |' not found in {path}")
+
+          # Find the end of the indented literal block scalar
+          end_idx = start_idx + 1
+          block_lines = []
+          while end_idx < len(lines):
+              raw = lines[end_idx]
+              stripped = raw.rstrip("\r\n")
+              if stripped == "":
+                  # Stop before blank lines separating top-level blocks
+                  break
+              if not raw.startswith("  "):
+                  break
+              block_lines.append(stripped.strip())
+              end_idx += 1
+
+          if entry in block_lines:
+              print(f"Entry '{entry}' is already present in {anchor}; skipping append.")
+              raise SystemExit(0)
+
+          newline = "\r\n" if lines[start_idx].endswith("\r\n") else "\n"
+          new_line = f"  {entry}{newline}"
+          lines.insert(end_idx, new_line)
+
+          with open(path, "w", encoding="utf-8") as f:
+              f.writelines(lines)
+          EOF
 
       - name: Validate Docker Compose syntax
         run: |
