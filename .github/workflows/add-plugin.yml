@@ -71,7 +71,7 @@ jobs:
               lines = f.readlines()
 
           literal_re = re.compile(rf"^{re.escape(anchor)}:\s*&\S+\s*\|-?\s*$")
-          quoted_start_re = re.compile(rf'^{re.escape(anchor)}:\s*&\S+\s*"([^"]*)(\\)?\s*$')
+          quoted_start_re = re.compile(rf'^{re.escape(anchor)}:\s*&\S+\s*"([^"\\]*)(\\)?\s*$')
 
           start_idx = None
           mode = None
