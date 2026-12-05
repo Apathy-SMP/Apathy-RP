@@ -100,7 +100,7 @@ services:
       MEMORY: "1G"
       MINECRAFT_VERSION: "26.3"
       MODRINTH_PROJECTS: "velocity:luckperms,velocity:simple-voice-chat:alpha,velocity:tab-was-taken,velocity:skinsrestorer,velocity:viabackwards"
-      SPIGET_RESOURCES: 19254,
+      SPIGET_RESOURCES: 19254"
       <<: [*luckperms-env]
       REPLACE_ENV_VARIABLES: "TRUE"
       REPLACE_ENV_IN_FILES: "plugins/luckperms/config.yml"
