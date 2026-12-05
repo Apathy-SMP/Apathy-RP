@@ -67,7 +67,7 @@ To add a new plugin without manually editing `docker-compose.yml`:
 5. Choose the target group and enter the plugin entry, then click **Run workflow**.
 6. Then make a pull request detailing the plugins added.
 
-You may need to first **fork the repository** and then do a **pull request** if you don't have permission for this repository. 
+You may need to first **fork the repository**, run the **workflow on that repository** and then do a **pull request** if you don't have permission for this repository. 
 
 Make sure the plugin supports `1.21.11` for **Survival 1 & 2** or `26.3` for **Survival 3** (or both `1.21.11` and `26.3` for **Survival 1, 2 & 3** if adding to `x-spiget-resources`). 
 
