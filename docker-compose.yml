@@ -1,5 +1,4 @@
 name: mc-network
-
 x-luckperms-env: &luckperms-env
   REPLACE_ENV_VARIABLES: "TRUE"
   CFG_STORAGE_METHOD: "mariadb"
@@ -7,7 +6,6 @@ x-luckperms-env: &luckperms-env
   CFG_MYSQL_DATABASE: "${MYSQL_DATABASE}"
   CFG_MYSQL_USER: "${MYSQL_USER}"
   CFG_MYSQL_PASSWORD: "${MYSQL_PASSWORD}"
-
 x-coreprotect-env: &coreprotect-env
   CFG_MYSQL_SERVER: "db"
   CFG_MYSQL_PORT: "3306"
@@ -16,7 +14,6 @@ x-coreprotect-env: &coreprotect-env
   CFG_MYSQL_USER: "${MYSQL_USER}"
   CFG_MYSQL_PASSWORD: "${MYSQL_PASSWORD}"
   CFG_DATABASE_LOCK: "false"
-
 x-forwarding-secret-env: &forwarding-secret-env
   CFG_VELOCITY_FORWARDING_SECRET: "${VELOCITY_FORWARDING_SECRET}"
 
@@ -86,7 +83,6 @@ services:
       - db-data:/var/lib/mysql
     networks:
       - mc-net
-
   # ==========================================
   # VELOCITY PROXY
   # ==========================================
@@ -106,14 +102,13 @@ services:
       MINECRAFT_VERSION: "26.3"
       MODRINTH_PROJECTS: "velocity:luckperms,velocity:simple-voice-chat:alpha,velocity:tab-was-taken,velocity:skinsrestorer,velocity:viabackwards"
       SPIGET_RESOURCES: 19254"
-      <<: [*luckperms-env]
+      !!merge <<: [*luckperms-env]
       REPLACE_ENV_VARIABLES: "TRUE"
       REPLACE_ENV_IN_FILES: "plugins/luckperms/config.yml"
     volumes:
       - ./data/proxy:/server
     networks:
       - mc-net
-
   # ==========================================
   # PURPUR SERVER 1: LOBBY
   # ==========================================
@@ -131,7 +126,7 @@ services:
       MODRINTH_PROJECTS: *modrinth-projects
       PLUGINS: *plugins
       SPIGET_RESOURCES: *spiget-resources
-      <<: [*luckperms-env, *coreprotect-env, *forwarding-secret-env]
+      !!merge <<: [*luckperms-env, *coreprotect-env, *forwarding-secret-env]
       CFG_MYSQL_PREFIX: "co_survival_"
       REPLACE_ENV_VARIABLES: "TRUE"
       REPLACE_ENV_IN_FILES: "plugins/LuckPerms/config.yml,plugins/CoreProtect/config.yml,config/paper-global.yml"
@@ -139,7 +134,6 @@ services:
       - ./data/survival:/data
     networks:
       - mc-net
-
   # ==========================================
   # PURPUR SERVER 2: SURVIVAL
   # ==========================================
@@ -157,7 +151,7 @@ services:
       MODRINTH_PROJECTS: *modrinth-projects
       PLUGINS: *plugins
       SPIGET_RESOURCES: *spiget-resources
-      <<: [*luckperms-env, *coreprotect-env, *forwarding-secret-env]
+      !!merge <<: [*luckperms-env, *coreprotect-env, *forwarding-secret-env]
       CFG_MYSQL_PREFIX: "co_survival2_"
       REPLACE_ENV_VARIABLES: "TRUE"
       REPLACE_ENV_IN_FILES: "plugins/LuckPerms/config.yml,plugins/CoreProtect/config.yml,config/paper-global.yml"
@@ -165,7 +159,6 @@ services:
       - ./data/survival-2:/data
     networks:
       - mc-net
-
   purpur-survival-3:
     image: itzg/minecraft-server
     container_name: mc-survival-3
@@ -180,7 +173,7 @@ services:
       MODRINTH_PROJECTS: *survival-3-modrinth-projects
       PLUGINS: *survival-3-plugins
       SPIGET_RESOURCES: *spiget-resources
-      <<: [*luckperms-env, *coreprotect-env, *forwarding-secret-env]
+      !!merge <<: [*luckperms-env, *coreprotect-env, *forwarding-secret-env]
       CFG_MYSQL_PREFIX: "co_survival3_"
       REPLACE_ENV_VARIABLES: "TRUE"
       REPLACE_ENV_IN_FILES: "plugins/LuckPerms/config.yml,plugins/CoreProtect/config.yml,config/paper-global.yml"
@@ -188,7 +181,6 @@ services:
       - ./data/survival-3:/data
     networks:
       - mc-net
-
   world-manager:
     build:
       context: ${MC_MANAGER_PATH:-../mc-manager}
@@ -201,10 +193,8 @@ services:
     volumes:
       - ./data:/data
       - /var/run/docker.sock:/var/run/docker.sock
-
 volumes:
   db-data:
-
 networks:
   mc-net:
     driver: bridge
