@@ -55,3 +55,42 @@ After that run test.bat or test.bash depending on operating system and run:
 # Warning
 
 All commits should follow this guide or it will automatically get rejected.
+
+# 🧩 Adding Plugins via GitHub Actions
+
+To add a new plugin without manually editing `docker-compose.yml`:
+
+1. Go to the **Actions** tab in GitHub.
+2. Select **Add Plugin to Network** from the left sidebar.
+3. Click **Run workflow** (top right).
+4. Choose the target group and enter the plugin entry, then click **Run workflow**.
+
+---
+
+### 📋 Target Options & Formatting Examples
+
+<!-- prettier-ignore -->
+| Target Group | Description | Example Format |
+| :--- | :--- | :--- |
+| **`x-modrinth-projects`** | Modrinth plugins for Survival 1 and 2 | `paper:luckperms`<br>`paper:chunky` |
+| **`x-survival-3-modrinth-projects`** | Modrinth plugins for Survival 3 only | `paper:worldedit` <br> `paper:1u6JkXh5`|
+| **`x-plugins`** | Direct `.jar` download URLs for Survival 1 and 2 | `https://github.com/EssentialsX/Essentials/releases/download/2.22.0/EssentialsX-2.22.0.jar` |
+| **`x-survival-3-plugins`** | Direct `.jar` download URLs for Survival 3 only | `https://ci.citizensnpcs.co/job/.../Citizens.jar` |
+| **`x-spiget-resources`** | Numeric SpigotMC Resource IDs for Survival 1, 2 and 3 | `19254` |
+
+### Plugin Source Priority
+
+Use sources in this order whenever possible:
+
+1. **Spigot ID** (preferred) – the number at the end of the SpigotMC resource URL.
+2. **Modrinth slug** – the final segment of the Modrinth URL (or project ID).
+3. **Direct `.jar` URL** (fallback) – only when the plugin is not available via Spigot or Modrinth.
+
+#### Examples
+
+- **Spigot ID:**
+  - `https://www.spigotmc.org/resources/viaversion.19254/` → `19254`
+  - `https://www.spigotmc.org/resources/customdeathmessages-cdm.69605/` → `69605`
+- **Modrinth slug:**
+  - `https://modrinth.com/plugin/worldedit` → `worldedit` (use `paper:worldedit` in the workflow)
+  - `https://modrinth.com/plugin/tab-bridge` → `tab-bridge` (use `paper:tab-bridge` in the workflow)
