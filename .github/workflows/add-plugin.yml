@@ -51,11 +51,11 @@ jobs:
           ENTRY: ${{ inputs.plugin_entry }}
         run: |
           case "$TARGET" in
-            "x-plugins (Standard JAR URLs)") ANCHOR="x-plugins" ;;
+            "x-plugins (JAR URLs for survival 1 and 2)") ANCHOR="x-plugins" ;;
             "x-survival-3-plugins (Survival 3 JAR URLs)") ANCHOR="x-survival-3-plugins" ;;
-            "x-modrinth-projects (Standard Modrinth Slugs)") ANCHOR="x-modrinth-projects" ;;
+            "x-modrinth-projects (Modrinth Slugs for survival 1 and 2)") ANCHOR="x-modrinth-projects" ;;
             "x-survival-3-modrinth-projects (Survival 3 Modrinth Slugs)") ANCHOR="x-survival-3-modrinth-projects" ;;
-            "x-spiget-resources (Spiget IDs)") ANCHOR="x-spiget-resources" ;;
+            "x-spiget-resources (Spiget IDs for survival 1, 2 and 3)") ANCHOR="x-spiget-resources" ;;
           esac
 
           CLEAN_ENTRY=$(echo "$ENTRY" | xargs)
