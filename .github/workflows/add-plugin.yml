@@ -4,29 +4,18 @@ on:
   workflow_dispatch:
     inputs:
       target_list:
-        description: |
-          SELECT THE TARGET ANCHOR:
-          • Standard JAR URLs -> Core purpur-survival & purpur-survival-2
-          • Survival 3 JAR URLs -> purpur-survival-3 specific plugins
-          • Standard Modrinth Slugs -> Standard paper plugins (e.g. paper:luckperms)
-          • Survival 3 Modrinth Slugs -> Survival 3 paper plugins
-          • Spiget IDs -> SpigotMC numeric resource IDs (e.g. 19254)
+        description: "Target Server Group / Anchor (see README for details)"
         required: true
         type: choice
-        default: "x-modrinth-projects (Standard Modrinth Slugs)"
+        default: "x-modrinth-projects (Modrinth Slugs for survival 1 and 2)"
         options:
-          - "x-plugins (Standard JAR URLs)"
+          - "x-plugins (JAR URLs for survival 1 and 2)"
           - "x-survival-3-plugins (Survival 3 JAR URLs)"
-          - "x-modrinth-projects (Standard Modrinth Slugs)"
+          - "x-modrinth-projects (Modrinth Slugs for survival 1 and 2)"
           - "x-survival-3-modrinth-projects (Survival 3 Modrinth Slugs)"
-          - "x-spiget-resources (Spiget IDs)"
+          - "x-spiget-resources (Spiget IDs for survival 1, 2 and 3)"
       plugin_entry:
-        description: |
-          ENTER PLUGIN DETAILS:
-          Examples based on target:
-          - Modrinth Slug: paper:luckperms OR paper:chunky
-          - Direct JAR URL: https://github.com/user/repo/releases/download/v1.0/plugin.jar
-          - Spiget ID: 19254
+        description: "Plugin Entry (Spigot ID, Modrinth slug, or JAR URL)"
         required: true
         type: string
 
@@ -39,6 +28,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
       - name: Install yq
         uses: mikefarah/yq@master
@@ -56,9 +47,17 @@ jobs:
             "x-modrinth-projects (Modrinth Slugs for survival 1 and 2)") ANCHOR="x-modrinth-projects" ;;
             "x-survival-3-modrinth-projects (Survival 3 Modrinth Slugs)") ANCHOR="x-survival-3-modrinth-projects" ;;
             "x-spiget-resources (Spiget IDs for survival 1, 2 and 3)") ANCHOR="x-spiget-resources" ;;
+            *)
+              echo "Unsupported target_list option: $TARGET" >&2
+              exit 1
+              ;;
           esac
 
           CLEAN_ENTRY=$(echo "$ENTRY" | xargs)
+          if [ -z "$CLEAN_ENTRY" ]; then
+            echo "plugin_entry cannot be empty" >&2
+            exit 1
+          fi
 
           CURRENT=$(yq -r ".[\"$ANCHOR\"] // \"\"" docker-compose.yml)
 
@@ -68,7 +67,9 @@ jobs:
             UPDATED="${CURRENT},${CLEAN_ENTRY}"
           fi
 
-          TARGET_ANCHOR="$ANCHOR" NEW_VAL="$UPDATED" yq -i '.[env(TARGET_ANCHOR)] = env(NEW_VAL) | .[env(TARGET_ANCHOR)] style="literal"' docker-compose.yml
+          export TARGET_ANCHOR="$ANCHOR"
+          export NEW_VAL="$UPDATED"
+          yq -i '.[env(TARGET_ANCHOR)] = env(NEW_VAL) | .[env(TARGET_ANCHOR)] style="literal"' docker-compose.yml
 
       - name: Validate Docker Compose syntax
         run: |
@@ -80,4 +81,4 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docker-compose.yml
           git commit -m "chore(plugins): add ${{ inputs.plugin_entry }} to ${{ inputs.target_list }}"
-          git push
+          git push origin "HEAD:${{ github.ref }}"
