@@ -66,7 +66,7 @@ jobs:
           with open(path, "r", encoding="utf-8") as f:
               lines = f.readlines()
 
-          header_re = re.compile(rf"^{re.escape(anchor)}:\s*&{re.escape(anchor)}\s*\|\s*$")
+          header_re = re.compile(rf"^{re.escape(anchor)}:\s*&\S+\s*\|\s*$")
           start_idx = None
           for i, line in enumerate(lines):
               if header_re.match(line.rstrip("\r\n")):
