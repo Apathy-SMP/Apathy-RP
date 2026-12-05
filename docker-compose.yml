@@ -64,7 +64,7 @@ x-spiget-resources: &spiget-resources |
   19254
   69605
   80279
-  6245
+
 services:
   # ==========================================
   # DATABASE (MySQL / MariaDB)
