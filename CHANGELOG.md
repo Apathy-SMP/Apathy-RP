@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.11.0](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.10.1...v1.11.0) (2026-12-06)
+
+
+### Features
+
+* add nickname to death message ([f3b494e](https://github.com/MohamedAbidMiah/Apathy-RP/commit/f3b494e63f762a7f6dab00a788035027baf5e0e9))
+* add nickname to player death ([1313f59](https://github.com/MohamedAbidMiah/Apathy-RP/commit/1313f596b5e2d2555957366b191cc9d93fb980ed))
+
 ## [1.10.1](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.10.0...v1.10.1) (2026-12-05)
 
 
