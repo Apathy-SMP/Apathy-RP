@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.1](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.12.0...v1.12.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* essential plugin url has new url to have it work with survival-3 ([#63](https://github.com/MohamedAbidMiah/Apathy-RP/issues/63)) ([bfecfa1](https://github.com/MohamedAbidMiah/Apathy-RP/commit/bfecfa17aaa691ea2f9872b83a894bad28f178d6))
+
 ## [1.12.0](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.11.0...v1.12.0) (2026-12-08)
 
 
