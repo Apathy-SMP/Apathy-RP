@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.11.0...v1.12.0) (2026-12-08)
+
+
+### Features
+
+* add Lances, Pandora and Cretan plugins to all survival servers ([#61](https://github.com/MohamedAbidMiah/Apathy-RP/issues/61)) ([30484c9](https://github.com/MohamedAbidMiah/Apathy-RP/commit/30484c9761ca7a38670fd5e83fc0a290e157c072))
+
 ## [1.11.0](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.10.1...v1.11.0) (2026-12-06)
 
 
