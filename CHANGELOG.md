@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.0](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.12.1...v1.13.0) (2026-12-09)
+
+
+### Features
+
+* update Pandora to 2.0.1 and Cretan to 1.5.1 ([#66](https://github.com/MohamedAbidMiah/Apathy-RP/issues/66)) ([d6374ac](https://github.com/MohamedAbidMiah/Apathy-RP/commit/d6374ac533e62ac4322dbc0b12e6d83723dfb1a3))
+
 ## [1.12.1](https://github.com/MohamedAbidMiah/Apathy-RP/compare/v1.12.0...v1.12.1) (2026-12-08)
 
 
