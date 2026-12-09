@@ -23,9 +23,9 @@ x-plugins: &plugins |
   https://ci.citizensnpcs.co/job/Denizen_Developmental/7310/artifact/target/Denizen-1.3.4-b7310-DEV.jar
   https://ci.citizensnpcs.co/job/Sentinel/534/artifact/target/Sentinel-2.9.4-SNAPSHOT-b534.jar
   https://github.com/MohamedAbidMiah/CoreProtect/releases/download/v25.0.0/CoreProtect-25.0.0.jar
-  https://github.com/realmircs/apathy-weapons/releases/download/v1.0.0/Lances-2.0.0.jar
-  https://github.com/realmircs/apathy-weapons/releases/download/v1.0.0/Pandora-1.1.0.jar
-  https://github.com/realmircs/apathy-weapons/releases/download/v1.0.0/Cretan-1.1.0.jar
+  https://github.com/realmircs/apathy-weapons/releases/download/v1.1.1/Lances-2.0.0.jar
+  https://github.com/realmircs/apathy-weapons/releases/download/v1.1.1/Pandora-2.0.1.jar
+  https://github.com/realmircs/apathy-weapons/releases/download/v1.1.1/Cretan-1.5.1.jar
 
 x-survival-3-plugins: &survival-3-plugins |
   https://github.com/MohamedAbidMiah/UnlimitedNametags/releases/download/2.0.1/UnlimitedNametags.jar
@@ -35,9 +35,9 @@ x-survival-3-plugins: &survival-3-plugins |
   https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsX-2.22.1-dev+29-f25c56a.jar
   https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsXChat-2.22.1-dev+29-f25c56a.jar
   https://github.com/MohamedAbidMiah/CoreProtect/releases/download/v25.0.0/CoreProtect-25.0.0.jar
-  https://github.com/realmircs/apathy-weapons/releases/download/v1.0.0/Lances-2.0.0.jar
-  https://github.com/realmircs/apathy-weapons/releases/download/v1.0.0/Pandora-1.1.0.jar
-  https://github.com/realmircs/apathy-weapons/releases/download/v1.0.0/Cretan-1.1.0.jar
+  https://github.com/realmircs/apathy-weapons/releases/download/v1.1.1/Lances-2.0.0.jar
+  https://github.com/realmircs/apathy-weapons/releases/download/v1.1.1/Pandora-2.0.1.jar
+  https://github.com/realmircs/apathy-weapons/releases/download/v1.1.1/Cretan-1.5.1.jar
 
 x-modrinth-projects: &modrinth-projects |
   paper:luckperms
